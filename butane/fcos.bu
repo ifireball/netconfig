@@ -1,0 +1,7 @@
+variant: fcos
+version: 1.6.0
+passwd:
+  users:
+    - name: core
+      ssh_authorized_keys:
+        - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCgCNIOqz1JdrI4JX/29T83EpK+ulLYtH34Qq04IUZdJO682gim8O29XJ8upAtU4oX6Q7+BSR+O4JuzSZgcl6hfXdsll7Wf0cQFFrQYKW7dt9hf2qc9iNS+uHhesyDe/VS59ouYJb3QAw8qF/bW0y2HQ62aZ75ZY9oJwU++ngK4fTI++SHt5o0reZfvz6a8SCEqWYy/ytY/bcoXHT0IKqHRjVoWeEECHO+iUHmBh3S7wzRl5w0cbnY8+jAZj1+tfoFRQ2Q3TvlyrzHmlJO9vxuJhEu79IFtBTWZ8VrXDPC9En5MP3+ymR+OGcIdSxxDEBMpmwXd1Hv8YZVAD/Fc4Ev+NIUg9uWnQJ4r6fNLvF/OMtMY4cEjliYiDA9jShR0GI0SaQQHqelZ+sXEmRHKVhOvRM4L+qrq2MwH/YWMG3RKnouTm8+v72TT0+JDq8rz3/GR+5/f+ndDIyQOJjgyOf+jdrzqoWOi+FL4k3R80nVkks2k9Sya9G2MljXbDuZJTHk= bkorren@bkorren.tlv.csb

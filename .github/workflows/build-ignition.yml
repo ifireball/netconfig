@@ -1,0 +1,42 @@
+name: Build Ignition
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Transpile Butane configs
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          shopt -s nullglob
+          configs=(butane/*.bu)
+          if [[ ${#configs[@]} -eq 0 ]]; then
+            echo "No Butane configs found under butane/" >&2
+            exit 1
+          fi
+          for bu in "${configs[@]}"; do
+            name="$(basename "${bu}" .bu)"
+            echo "Building ${name}.ign from ${bu}"
+            docker run --rm -i quay.io/coreos/butane:release \
+              --pretty --strict < "${bu}" > "out/${name}.ign"
+          done
+          ls -la out/
+
+      - name: Upload Ignition artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ignition
+          path: out/*.ign
+          if-no-files-found: error
